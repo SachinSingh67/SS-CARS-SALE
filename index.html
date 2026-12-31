@@ -5,149 +5,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS Cars Sale | Buy & Sell Cars</title>
+<title>SS Cars Sale</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{background:#111;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9a33a}
-.logo{font-size:25px;font-weight:bold;color:#e8bd50}
-nav a{color:white;text-decoration:none;margin-left:15px}
-.hero{padding:55px 6%;text-align:center;background:linear-gradient(130deg,#17130a,#080808)}
-.hero h1{font-size:36px;margin:8px;color:#edc65d}
-.hero p{color:#bbb}
-button,.btn{background:#d6ad48;color:#111;border:0;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer;text-decoration:none}
-.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 5%}
-input,select,textarea{padding:13px;border-radius:6px;border:1px solid #555;background:#191919;color:white;width:100%}
-h2{text-align:center;color:#e8bd50}
-.cars{padding:10px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#171717;border:1px solid #393021;border-radius:12px;overflow:hidden}
-.gallery{position:relative}
-.gallery img{width:100%;height:180px;object-fit:cover;display:block}
-.gallery button{position:absolute;top:43%;padding:8px}
-.prev{left:7px}.next{right:7px}
-.cardinfo{padding:15px}
-.price{color:#e8bd50;font-size:21px;font-weight:bold}
-.cardinfo p{color:#bbb;font-size:14px}
-.whatsapp{display:block;text-align:center;margin-top:12px}
-section.formarea{padding:30px 6%;max-width:650px;margin:auto}
-.formarea input,.formarea select,.formarea textarea{margin:7px 0}
-footer{text-align:center;background:#111;padding:25px;color:#999;margin-top:30px}
-@media(max-width:600px){
-.filters{grid-template-columns:1fr}
-.hero h1{font-size:29px}
-nav a{margin-left:7px;font-size:13px}
-}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{background:#171d2b;padding:20px;text-align:center}
+header h1{color:#ffb52e;margin:0}
+nav{display:flex;justify-content:center;gap:12px;padding:15px}
+button{background:#ffb52e;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+input{padding:12px;width:100%;margin:7px 0;border-radius:6px;border:1px solid #555;background:#202838;color:white}
+main{max-width:950px;margin:auto;padding:15px}
+#admin{display:none;background:#192231;padding:18px;border-radius:12px;margin:15px 0}
+#cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:#202838;padding:12px;border-radius:12px}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.card h3{margin-bottom:5px}
+.price{color:#ffb52e;font-size:20px;font-weight:bold}
+.small{font-size:13px;color:#c6cbd5}
+#status{color:#ffcf75}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">SS CARS SALE</div>
-<nav><a href="#cars">Buy</a><a href="#sell">Sell</a></nav>
+<h1>SS CARS SALE</h1>
+<p>Find Your Perfect Car</p>
 </header>
 
-<div class="hero">
-<h1>Find Your Dream Car</h1>
-<p>Buy & Sell Cars Across India</p>
-<a href="#cars"><button>Explore Cars</button></a>
+<nav>
+<button onclick="showAdmin()">Admin Login</button>
+<button onclick="showCars()">View Cars</button>
+</nav>
+
+<main>
+<section id="admin">
+<h2>Admin Dashboard</h2>
+<div id="loginBox">
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
 </div>
 
-<h2>Find Your Car</h2>
-<div class="filters">
-<input id="search" placeholder="Search car name..." oninput="showCars()">
-<select id="city" onchange="showCars()">
-<option value="">All Cities</option>
-<option>Patna</option><option>Delhi</option><option>Mumbai</option>
-<option>Kolkata</option><option>Bengaluru</option><option>Lucknow</option>
-</select>
-<select id="fuel" onchange="showCars()">
-<option value="">All Fuel Types</option>
-<option>Petrol</option><option>Diesel</option><option>Electric</option>
-</select>
+<div id="addBox" style="display:none">
+<h3>Add / Edit Car</h3>
+<input id="carName" placeholder="Car name">
+<input id="carPrice" placeholder="Price">
+<input id="carYear" placeholder="Year">
+<input id="carDetails" placeholder="Details">
+<label>Upload multiple car photos</label>
+<input id="photos" type="file" accept="image/*" multiple>
+<button onclick="saveCar()">Publish Car</button>
+<button onclick="logout()">Logout</button>
+<p id="status"></p>
 </div>
-
-<h2 id="cars">Available Cars</h2>
-<div class="cars" id="carList"></div>
-
-<section class="formarea" id="sell">
-<h2>Sell Your Car</h2>
-<p style="color:#aaa;text-align:center">Fill in the details to prepare your car listing enquiry.</p>
-<input id="sellerName" placeholder="Seller name">
-<input id="carName" placeholder="Car model">
-<input id="carPrice" placeholder="Expected price (₹)">
-<input id="carCity" placeholder="City">
-<select id="carFuel">
-<option>Petrol</option><option>Diesel</option><option>Electric</option>
-</select>
-<textarea id="carDetails" placeholder="Car details, year, condition etc."></textarea>
-<button onclick="sendListing()">Submit Listing Enquiry</button>
-<p id="notice" style="color:#e8bd50"></p>
 </section>
 
-<footer>© 2026 SS Cars Sale | India's Car Marketplace</footer>
+<h2>Available Cars</h2>
+<div id="cars">Loading cars...</div>
+</main>
 
-<script>
-const cars=[
-{name:"Hyundai Creta",price:"₹10.5 Lakh",city:"Delhi",fuel:"Petrol",photos:[
-"https://images.unsplash.com/photo-1606611013016-969c19ba27bb?w=700",
-"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=700"]},
-{name:"Mahindra Thar",price:"₹12.5 Lakh",city:"Patna",fuel:"Diesel",photos:[
-"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700",
-"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700"]},
-{name:"Toyota SUV",price:"₹15 Lakh",city:"Mumbai",fuel:"Diesel",photos:[
-"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700",
-"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700"]},
-{name:"Electric Car",price:"₹9 Lakh",city:"Bengaluru",fuel:"Electric",photos:[
-"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700",
-"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700"]}
-];
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,updateDoc}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const photoIndex={};
+/* REPLACE THESE VALUES WITH YOUR FIREBASE CONFIG */
+const firebaseConfig = {
+apiKey: "AIzaSyD2sAptcR3RMjqfDI6lNoyrcLQ10f5au-Q",
+authDomain: "ss-cars-sale.firebaseapp.com",
+projectId: "ss-cars-sale",
+storageBucket: "ss-cars-sale.firebasestorage.app",
+messagingSenderId: "174487445511",
+appId: "1:174487445511:web:b459c045708a37d4204aa2"
+};
 
-function showCars(){
-const q=document.getElementById("search").value.toLowerCase();
-const city=document.getElementById("city").value;
-const fuel=document.getElementById("fuel").value;
-const list=cars.filter(c=>
-c.name.toLowerCase().includes(q)&&
-(!city||c.city===city)&&(!fuel||c.fuel===fuel));
-document.getElementById("carList").innerHTML=list.map(c=>{
-let i=cars.indexOf(c);
-let p=photoIndex[i]||0;
-return `<div class="card">
-<div class="gallery">
-<img src="${c.photos[p]}" alt="${c.name}" onerror="this.src='https://placehold.co/700x400/171717/e8bd50?text=Car+Photo'">
-<button class="prev" onclick="changePhoto(${i},-1)">❮</button>
-<button class="next" onclick="changePhoto(${i},1)">❯</button>
-</div>
-<div class="cardinfo">
-<h3>${c.name}</h3>
-<div class="price">${c.price}</div>
-<p>${c.city} · ${c.fuel}</p>
-<a class="btn whatsapp" href="https://wa.me/?text=${encodeURIComponent('I am interested in '+c.name)}" target="_blank">Enquire on WhatsApp</a>
-</div></div>`;
-}).join("")||"<p>No cars found.</p>";
+const CLOUD_NAME = "lu2hl3pv";
+const UPLOAD_PRESET = "sscars_upload";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let editId=null;
+
+window.showAdmin=()=>document.getElementById("admin").style.display="block";
+window.showCars=()=>document.getElementById("admin").style.display="none";
+
+window.login=async()=>{
+try{
+await signInWithEmailAndPassword(auth,
+document.getElementById("email").value,
+document.getElementById("password").value);
+}catch(e){alert("Login failed: "+e.message)}
+};
+
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+document.getElementById("loginBox").style.display=user?"none":"block";
+document.getElementById("addBox").style.display=user?"block":"none";
+});
+
+async function uploadPhotos(files){
+let urls=[];
+for(const file of files){
+  const data=new FormData();
+  data.append("file",file);
+  data.append("upload_preset",UPLOAD_PRESET);
+  const response=await fetch(
+   `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+   {method:"POST",body:data}
+  );
+  if(!response.ok)throw new Error("Photo upload failed");
+  const result=await response.json();
+  urls.push(result.secure_url);
 }
-function changePhoto(i,d){
-photoIndex[i]=((photoIndex[i]||0)+d+cars[i].photos.length)%cars[i].photos.length;
-showCars();
+return urls;
 }
-function sendListing(){
-let n=document.getElementById("sellerName").value;
-let car=document.getElementById("carName").value;
-let price=document.getElementById("carPrice").value;
-let city=document.getElementById("carCity").value;
-let fuel=document.getElementById("carFuel").value;
-let details=document.getElementById("carDetails").value;
-if(!n||!car||!price||!city){
-document.getElementById("notice").innerText="Please fill all required details.";
-return;
+
+window.saveCar=async()=>{
+if(!auth.currentUser){alert("Please login first");return}
+const status=document.getElementById("status");
+const name=document.getElementById("carName").value.trim();
+const price=document.getElementById("carPrice").value.trim();
+const year=document.getElementById("carYear").value.trim();
+const details=document.getElementById("carDetails").value.trim();
+const files=document.getElementById("photos").files;
+
+if(!name||!price){alert("Car name and price are required");return}
+status.textContent="Saving car...";
+
+try{
+  let images=[];
+  if(files.length)images=await uploadPhotos(files);
+
+  const car={name,price,year,details,images,createdAt:Date.now()};
+  if(editId){
+   const old=await getDocs(collection(db,"cars"));
+   const previous=old.docs.find(d=>d.id===editId);
+   if(previous && images.length===0)car.images=previous.data().images||[];
+   await updateDoc(doc(db,"cars",editId),car);
+   editId=null;
+  }else{
+   await addDoc(collection(db,"cars"),car);
+  }
+  status.textContent="Car published!";
+  ["carName","carPrice","carYear","carDetails","photos"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+  loadCars();
+}catch(e){status.textContent="Error: "+e.message}
+};
+
+async function loadCars(){
+const area=document.getElementById("cars");
+try{
+  const snapshot=await getDocs(collection(db,"cars"));
+  area.innerHTML="";
+  snapshot.forEach(item=>{
+   const c=item.data();
+   const card=document.createElement("div");
+   card.className="card";
+   const img=document.createElement("img");
+   img.src=(c.images&&c.images[0])||"";
+   img.alt=c.name||"Car";
+   card.appendChild(img);
+   const h=document.createElement("h3");
+   h.textContent=c.name||"Car";
+   card.appendChild(h);
+   const p=document.createElement("div");
+   p.className="price";
+   p.textContent="₹"+(c.price||"");
+   card.appendChild(p);
+   const info=document.createElement("p");
+   info.className="small";
+   info.textContent=(c.year||"")+" "+(c.details||"");
+   card.appendChild(info);
+   if(auth.currentUser){
+    const edit=document.createElement("button");
+    edit.textContent="Edit";
+    edit.onclick=()=>{
+     editId=item.id;
+     document.getElementById("carName").value=c.name||"";
+     document.getElementById("carPrice").value=c.price||"";
+     document.getElementById("carYear").value=c.year||"";
+     document.getElementById("carDetails").value=c.details||"";
+     showAdmin();
+    };
+    card.appendChild(edit);
+    const del=document.createElement("button");
+    del.textContent="Delete";
+    del.style.marginLeft="8px";
+    del.onclick=async()=>{
+     if(confirm("Delete this car?")){
+      await deleteDoc(doc(db,"cars",item.id));
+      loadCars();
+     }
+    };
+    card.appendChild(del);
+   }
+   area.appendChild(card);
+  });
+  if(!snapshot.size)area.textContent="No cars listed yet.";
+}catch(e){area.textContent="Could not load cars: "+e.message}
 }
-let msg=`Car listing enquiry\nName: ${n}\nCar: ${car}\nPrice: ${price}\nCity: ${city}\nFuel: ${fuel}\nDetails: ${details}`;
-document.getElementById("notice").innerText="Opening WhatsApp to share your enquiry...";
-window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
-}
-showCars();
+loadCars();
 </script>
 </body>
-</html>
+</html
