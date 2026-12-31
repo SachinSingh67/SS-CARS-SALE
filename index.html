@@ -1,78 +1,153 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SS Cars Sale — discover cars and share a car listing.">
 <title>SS Cars Sale | Buy & Sell Cars</title>
 <style>
-:root{--gold:#d8ad55;--gold2:#f1d38e;--bg:#090909;--panel:#151515;--muted:#aaa;--white:#f8f6f0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid #29231a;backdrop-filter:blur(12px)}
-nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:1px;font-size:21px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:25px;color:#ddd;font-size:14px}.navlinks a:hover{color:var(--gold)}
-.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#111;padding:12px 18px;border-radius:7px;font-weight:800;cursor:pointer}.btn.outline{background:transparent;color:var(--gold)}
-.hero{padding:82px 0 70px;background:radial-gradient(ellipse at 80% 40%,#5c421c55,transparent 42%),linear-gradient(120deg,#0b0b0b,#17130d)}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.02;max-width:720px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#c5c1b8;line-height:1.7;max-width:550px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.hero-note{margin-top:40px;color:#8e887d;font-size:12px}
-section{padding:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:30px;margin:8px 0}.section-head p{color:var(--muted);margin:0}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.filters input,.filters select,.field input,.field select,.field textarea{background:#101010;border:1px solid #39342b;color:white;padding:13px;border-radius:7px;width:100%;font:inherit}.filters input{max-width:300px}.filters select{width:auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.car{background:var(--panel);border:1px solid #30291e;border-radius:12px;overflow:hidden}.car-art{height:160px;display:grid;place-items:center;background:linear-gradient(135deg,#242424,#4a381d);font-size:58px}.car-body{padding:18px}.tag{color:var(--gold);font-size:11px;letter-spacing:1px;font-weight:bold}.car h3{margin:9px 0}.spec{color:#aaa;font-size:13px}.price{font-size:21px;font-weight:800;margin:15px 0;color:var(--gold2)}.car .btn{width:100%;text-align:center}
-.empty{color:#999;background:#111;border:1px dashed #51432a;padding:25px;border-radius:10px;text-align:center;grid-column:1/-1}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel{background:var(--panel);border:1px solid #30291e;border-radius:12px;padding:25px}.panel h3{margin-top:0;font-size:23px}.field{margin:14px 0}.field label{display:block;font-size:13px;color:#c7bda9;margin-bottom:7px}.field textarea{min-height:90px;resize:vertical}.fine{font-size:12px;color:#999;line-height:1.6}
-footer{border-top:1px solid #30291e;padding:28px 0;color:#999;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.notice{background:#211b10;border:1px solid #594523;color:#e8d6ad;padding:13px 15px;border-radius:8px;font-size:13px;line-height:1.5;margin-top:18px}
-@media(max-width:760px){.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(2){display:none}.hero{padding:62px 0}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}}
-@media(max-width:420px){nav{height:62px}.brand{font-size:17px}.navlinks{gap:9px}.navlinks a{font-size:11px}.navlinks .sell-link{display:none}.hero h1{font-size:43px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9a33a}
+.logo{font-size:25px;font-weight:bold;color:#e8bd50}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{padding:55px 6%;text-align:center;background:linear-gradient(130deg,#17130a,#080808)}
+.hero h1{font-size:36px;margin:8px;color:#edc65d}
+.hero p{color:#bbb}
+button,.btn{background:#d6ad48;color:#111;border:0;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer;text-decoration:none}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 5%}
+input,select,textarea{padding:13px;border-radius:6px;border:1px solid #555;background:#191919;color:white;width:100%}
+h2{text-align:center;color:#e8bd50}
+.cars{padding:10px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#171717;border:1px solid #393021;border-radius:12px;overflow:hidden}
+.gallery{position:relative}
+.gallery img{width:100%;height:180px;object-fit:cover;display:block}
+.gallery button{position:absolute;top:43%;padding:8px}
+.prev{left:7px}.next{right:7px}
+.cardinfo{padding:15px}
+.price{color:#e8bd50;font-size:21px;font-weight:bold}
+.cardinfo p{color:#bbb;font-size:14px}
+.whatsapp{display:block;text-align:center;margin-top:12px}
+section.formarea{padding:30px 6%;max-width:650px;margin:auto}
+.formarea input,.formarea select,.formarea textarea{margin:7px 0}
+footer{text-align:center;background:#111;padding:25px;color:#999;margin-top:30px}
+@media(max-width:600px){
+.filters{grid-template-columns:1fr}
+.hero h1{font-size:29px}
+nav a{margin-left:7px;font-size:13px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="brand" href="#"><span>SS</span> CARS SALE</a>
-<div class="navlinks"><a href="#cars">Buy Cars</a><a href="#sell">Sell Your Car</a><a href="#about">About</a></div>
-<a class="btn outline sell-link" href="#sell">List a Car</a>
-</nav></div></header>
-<main>
-<div class="hero"><div class="wrap">
-<div class="eyebrow">YOUR NEXT DRIVE STARTS HERE</div>
-<h1>Find your car.<br><em>Make the move.</em></h1>
-<p>Explore cars, compare the details and connect with a seller. A simple place to begin your next journey.</p>
-<div class="actions"><a class="btn" href="#cars">Explore Cars</a><a class="btn outline" href="#sell">Sell a Car</a></div>
-<div class="hero-note">A clean, simple car marketplace concept by SS Cars Sale.</div>
-</div></div>
-<section id="cars"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">HANDPICKED LISTINGS</div><h2>Cars to explore</h2></div><p>Sample listings — replace these with verified cars.</p></div>
-<div class="filters"><input id="search" type="search" placeholder="Search by car or brand…" aria-label="Search cars"><select id="budget" aria-label="Filter by price"><option value="all">Any budget</option><option value="5">Under ₹5 lakh</option><option value="10">Under ₹10 lakh</option><option value="20">Under ₹20 lakh</option></select></div>
-<div class="grid" id="carGrid">
-<article class="car" data-name="Maruti Suzuki Swift" data-price="6.2"><div class="car-art">🚗</div><div class="car-body"><div class="tag">SAMPLE LISTING</div><h3>Maruti Suzuki Swift</h3><div class="spec">2021 · Petrol · Manual · 32,000 km</div><div class="price">₹6.20 lakh</div><a class="btn outline" href="#contact">Enquire</a></div></article>
-<article class="car" data-name="Hyundai i20" data-price="8.4"><div class="car-art">🚙</div><div class="car-body"><div class="tag">SAMPLE LISTING</div><h3>Hyundai i20</h3><div class="spec">2022 · Petrol · Manual · 21,000 km</div><div class="price">₹8.40 lakh</div><a class="btn outline" href="#contact">Enquire</a></div></article>
-<article class="car" data-name="Tata Nexon" data-price="11.5"><div class="car-art">🚘</div><div class="car-body"><div class="tag">SAMPLE LISTING</div><h3>Tata Nexon</h3><div class="spec">2023 · Petrol · Automatic · 15,000 km</div><div class="price">₹11.50 lakh</div><a class="btn outline" href="#contact">Enquire</a></div></article>
+
+<header>
+<div class="logo">SS CARS SALE</div>
+<nav><a href="#cars">Buy</a><a href="#sell">Sell</a></nav>
+</header>
+
+<div class="hero">
+<h1>Find Your Dream Car</h1>
+<p>Buy & Sell Cars Across India</p>
+<a href="#cars"><button>Explore Cars</button></a>
 </div>
-<p class="fine">These are demonstration entries, not real offers. Confirm vehicle condition, ownership, documents and price independently before any purchase.</p>
-</div></section>
-<section id="sell"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SELL WITH SS</div><h2>Share your car details</h2></div><p>Start a listing enquiry.</p></div>
-<div class="split"><div class="panel"><h3>Want to sell your car?</h3><p class="fine">Enter basic details to prepare an enquiry message. This demo does not publish listings or store submissions.</p>
-<form id="sellForm">
-<div class="field"><label for="owner">Your name</label><input id="owner" required placeholder="Name"></div>
-<div class="field"><label for="model">Car make & model</label><input id="model" required placeholder="e.g. Maruti Suzuki Baleno"></div>
-<div class="field"><label for="year">Manufacturing year</label><input id="year" type="number" min="1990" max="2027" required placeholder="e.g. 2021"></div>
-<div class="field"><label for="kms">Kilometres driven</label><input id="kms" type="number" min="0" required placeholder="e.g. 32000"></div>
-<div class="field"><label for="asking">Expected price (₹)</label><input id="asking" required placeholder="e.g. 550000"></div>
-<button class="btn" type="submit">Prepare listing enquiry</button>
-</form><p class="fine">For safety, don't enter Aadhaar, registration certificate numbers, full address or other sensitive documents here.</p></div>
-<div class="panel" id="contact"><h3>Contact / enquiries</h3><p>Use the details below after an adult owner or administrator adds the official business contact.</p>
-<div class="field"><label>Business WhatsApp</label><input value="Add your business number before publishing" readonly></div>
-<div class="field"><label>Business email</label><input value="Add your business email before publishing" readonly></div>
-<div class="notice">Please have a parent or guardian manage real vehicle listings, buyer/seller conversations, test drives, payments and paperwork. Meet only in safe public places with an adult.</div>
-</div></div></div></section>
-<section id="about"><div class="wrap"><div class="eyebrow">ABOUT SS CARS SALE</div><h2>Simple. Clear. Car-focused.</h2><p class="fine" style="max-width:650px">SS Cars Sale is a car marketplace website concept designed to help people discover listings and submit car sale enquiries. Listings should be genuine, accurate and posted only with the vehicle owner's permission.</p></div></section>
-</main>
-<footer><div class="wrap footer-row"><span>© <span id="yearNow"></span> SS Cars Sale. All rights reserved.</span><span>Premium look · Mobile friendly</span></div></footer>
+
+<h2>Find Your Car</h2>
+<div class="filters">
+<input id="search" placeholder="Search car name..." oninput="showCars()">
+<select id="city" onchange="showCars()">
+<option value="">All Cities</option>
+<option>Patna</option><option>Delhi</option><option>Mumbai</option>
+<option>Kolkata</option><option>Bengaluru</option><option>Lucknow</option>
+</select>
+<select id="fuel" onchange="showCars()">
+<option value="">All Fuel Types</option>
+<option>Petrol</option><option>Diesel</option><option>Electric</option>
+</select>
+</div>
+
+<h2 id="cars">Available Cars</h2>
+<div class="cars" id="carList"></div>
+
+<section class="formarea" id="sell">
+<h2>Sell Your Car</h2>
+<p style="color:#aaa;text-align:center">Fill in the details to prepare your car listing enquiry.</p>
+<input id="sellerName" placeholder="Seller name">
+<input id="carName" placeholder="Car model">
+<input id="carPrice" placeholder="Expected price (₹)">
+<input id="carCity" placeholder="City">
+<select id="carFuel">
+<option>Petrol</option><option>Diesel</option><option>Electric</option>
+</select>
+<textarea id="carDetails" placeholder="Car details, year, condition etc."></textarea>
+<button onclick="sendListing()">Submit Listing Enquiry</button>
+<p id="notice" style="color:#e8bd50"></p>
+</section>
+
+<footer>© 2026 SS Cars Sale | India's Car Marketplace</footer>
+
 <script>
-document.getElementById('yearNow').textContent=new Date().getFullYear();
-const search=document.getElementById('search'),budget=document.getElementById('budget');
-function filterCars(){const q=search.value.toLowerCase(),b=budget.value;document.querySelectorAll('.car').forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);const under=b==='all'||Number(card.dataset.price)<=Number(b);card.style.display=match&&under?'':'none';});}
-search.addEventListener('input',filterCars);budget.addEventListener('change',filterCars);
-document.getElementById('sellForm').addEventListener('submit',e=>{e.preventDefault();const msg=`SS Cars Sale listing enquiry%0AName: ${encodeURIComponent(document.getElementById('owner').value)}%0ACar: ${encodeURIComponent(document.getElementById('model').value)}%0AYear: ${document.getElementById('year').value}%0AKM: ${document.getElementById('kms').value}%0AExpected price: ${encodeURIComponent(document.getElementById('asking').value)}`;const w=window.open('https://wa.me/?text='+msg,'_blank');if(!w)alert('Your enquiry is ready. Allow pop-ups to open WhatsApp.');});
+const cars=[
+{name:"Hyundai Creta",price:"₹10.5 Lakh",city:"Delhi",fuel:"Petrol",photos:[
+"https://images.unsplash.com/photo-1606611013016-969c19ba27bb?w=700",
+"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=700"]},
+{name:"Mahindra Thar",price:"₹12.5 Lakh",city:"Patna",fuel:"Diesel",photos:[
+"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700",
+"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700"]},
+{name:"Toyota SUV",price:"₹15 Lakh",city:"Mumbai",fuel:"Diesel",photos:[
+"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700",
+"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700"]},
+{name:"Electric Car",price:"₹9 Lakh",city:"Bengaluru",fuel:"Electric",photos:[
+"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700",
+"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700"]}
+];
+
+const photoIndex={};
+
+function showCars(){
+const q=document.getElementById("search").value.toLowerCase();
+const city=document.getElementById("city").value;
+const fuel=document.getElementById("fuel").value;
+const list=cars.filter(c=>
+c.name.toLowerCase().includes(q)&&
+(!city||c.city===city)&&(!fuel||c.fuel===fuel));
+document.getElementById("carList").innerHTML=list.map(c=>{
+let i=cars.indexOf(c);
+let p=photoIndex[i]||0;
+return `<div class="card">
+<div class="gallery">
+<img src="${c.photos[p]}" alt="${c.name}" onerror="this.src='https://placehold.co/700x400/171717/e8bd50?text=Car+Photo'">
+<button class="prev" onclick="changePhoto(${i},-1)">❮</button>
+<button class="next" onclick="changePhoto(${i},1)">❯</button>
+</div>
+<div class="cardinfo">
+<h3>${c.name}</h3>
+<div class="price">${c.price}</div>
+<p>${c.city} · ${c.fuel}</p>
+<a class="btn whatsapp" href="https://wa.me/?text=${encodeURIComponent('I am interested in '+c.name)}" target="_blank">Enquire on WhatsApp</a>
+</div></div>`;
+}).join("")||"<p>No cars found.</p>";
+}
+function changePhoto(i,d){
+photoIndex[i]=((photoIndex[i]||0)+d+cars[i].photos.length)%cars[i].photos.length;
+showCars();
+}
+function sendListing(){
+let n=document.getElementById("sellerName").value;
+let car=document.getElementById("carName").value;
+let price=document.getElementById("carPrice").value;
+let city=document.getElementById("carCity").value;
+let fuel=document.getElementById("carFuel").value;
+let details=document.getElementById("carDetails").value;
+if(!n||!car||!price||!city){
+document.getElementById("notice").innerText="Please fill all required details.";
+return;
+}
+let msg=`Car listing enquiry\nName: ${n}\nCar: ${car}\nPrice: ${price}\nCity: ${city}\nFuel: ${fuel}\nDetails: ${details}`;
+document.getElementById("notice").innerText="Opening WhatsApp to share your enquiry...";
+window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+showCars();
 </script>
-</body></html>
+</body>
+</html>
