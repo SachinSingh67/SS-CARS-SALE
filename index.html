@@ -137,6 +137,22 @@ main {
     padding: 12px;
   }
 }
+  .filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.filters select {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px;
+  border: 1px solid #123b78;
+  border-radius: 8px;
+  background: white;
+  color: #123b78;
+}
 </style>
   </head>
 <body>
@@ -174,6 +190,22 @@ main {
 </section>
 
 <h2>Available Cars</h2>
+  <div class="filters">
+  <select id="brandFilter" onchange="filterCars()">
+    <option value="">All Brands</option>
+    <option>Maruti</option>
+    <option>Hyundai</option>
+    <option>Tata</option>
+    <option>Mahindra</option>
+  </select>
+
+  <select id="priceFilter" onchange="filterCars()">
+    <option value="">All Prices</option>
+    <option value="500000">Under ₹5 Lakh</option>
+    <option value="1000000">Under ₹10 Lakh</option>
+    <option value="1500000">Under ₹15 Lakh</option>
+  </select>
+  </div>
   <input
   id="searchCars"
   type="search"
@@ -182,7 +214,24 @@ main {
 >
 <div id="cars">Loading cars...</div>
 </main>
+window.filterCars = () => {
+  const brand = document.getElementById("brandFilter").value.toLowerCase();
+  const maxPrice = Number(document.getElementById("priceFilter").value);
 
+  document.querySelectorAll("#cars .card").forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const matchBrand = !brand || text.includes(brand);
+
+    const priceText = card.innerText.match(/₹\s*([\d,]+)/);
+    const price = priceText
+      ? Number(priceText[1].replace(/,/g, ""))
+      : 0;
+
+    const matchPrice = !maxPrice || (price > 0 && price < maxPrice);
+
+    card.style.display = matchBrand && matchPrice ? "" : "none";
+  });
+};
 <script type="module">
 import {initializeApp} from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
