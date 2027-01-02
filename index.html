@@ -196,6 +196,20 @@ card.appendChild(gallery);
    info.className="small";
    info.textContent=(c.year||"")+" "+(c.details||"");
    card.appendChild(info);
+    const wa = document.createElement("button");
+wa.textContent = "WhatsApp Enquiry";
+wa.style.marginTop = "10px";
+wa.onclick = () => {
+  const number = "919835898104";
+  const message = encodeURIComponent(
+    "Hello, I am interested in " + (c.name || "this car")
+  );
+  window.open(
+    "https://wa.me/" + number + "?text=" + message,
+    "_blank"
+  );
+};
+card.appendChild(wa);
    if(auth.currentUser){
     const edit=document.createElement("button");
     edit.textContent="Edit";
