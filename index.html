@@ -168,10 +168,23 @@ try{
    const c=item.data();
    const card=document.createElement("div");
    card.className="card";
-   const img=document.createElement("img");
-   img.src=(c.images&&c.images[0])||"";
-   img.alt=c.name||"Car";
-   card.appendChild(img);
+  const gallery = document.createElement("div");
+gallery.style.display = "grid";
+gallery.style.gridTemplateColumns = "repeat(2, 1fr)";
+gallery.style.gap = "8px";
+
+(c.images || []).forEach((url, index) => {
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = (c.name || "Car") + " photo " + (index + 1);
+  img.style.width = "100%";
+  img.style.height = "130px";
+  img.style.objectFit = "cover";
+  img.style.borderRadius = "8px";
+  gallery.appendChild(img);
+});
+
+card.appendChild(gallery);
    const h=document.createElement("h3");
    h.textContent=c.name||"Car";
    card.appendChild(h);
