@@ -60,6 +60,12 @@ main{max-width:950px;margin:auto;padding:15px}
 </section>
 
 <h2>Available Cars</h2>
+  <input
+  id="searchCars"
+  type="search"
+  placeholder="🔍 Search your dream car..."
+  oninput="searchCars()"
+>
 <div id="cars">Loading cars...</div>
 </main>
 
@@ -239,6 +245,15 @@ card.appendChild(wa);
 }catch(e){area.textContent="Could not load cars: "+e.message}
 }
 loadCars();
+  window.searchCars = () => {
+  const query = document.getElementById("searchCars").value.toLowerCase();
+
+  document.querySelectorAll("#cars .card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(query)
+      ? "block"
+      : "none";
+  });
+};
 </script>
 </body>
 </html
